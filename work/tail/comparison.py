@@ -131,8 +131,22 @@ def forecast_score(fx,rows):
         fixed_err=median([x['fixed_err'] for x in selected if x['fixed_err']!='']))
     return s,selected
 
+def doses(lab,fx):
+    a={int(r['index']):r for r in fx}
+    out=[]
+    for r in read(ROOT/f'limit_{lab}.csv'):
+        i=int(r['index'])
+        if i not in a:continue
+        f=a[i];beta=float(r['beta'])
+        L=float(f['logodds0'])-beta
+        pred=sum(float(f['c'+str(j)])*L**j for j in range(3))
+        y=float(r['RH'])
+        out.append(dict(model=lab,index=i,beta=beta,actual=y,pred=pred,abs_err=abs(y-pred)))
+    assert len(out)==4*len(fx)
+    return out
+
 def build(labels):
-    out={};pairs=[];predictions=[]
+    out={};pairs=[];predictions=[];dose_rows=[]
     for lab in labels:
         result,rows=collect(lab)
         result['cv']=predictability(rows)
@@ -141,6 +155,8 @@ def build(labels):
         if f.exists():
             result['forecast'],one=forecast_score(read(f),rows)
             predictions.extend(one)
+            if lab not in ('Smol','GPT2'):
+                dose_rows.extend(doses(lab,read(f)))
         if lab=='110M':
             f=ROOT/'forecast_110M_48.csv'
             if f.exists():
@@ -153,6 +169,16 @@ def build(labels):
         pairs+=rows
     write(ROOT/'pairs.csv',pairs)
     if predictions:write(ROOT/'prediction_checks.csv',predictions)
+    if dose_rows:write(ROOT/'prediction_doses.csv',dose_rows)
+    leaders=ROOT/'one_leader.csv'
+    if leaders.exists():
+        for r in read(leaders):
+            if r['model'] not in out:continue
+            x=next(x for x in pairs if x['model']==r['model'] and x['index']==int(r['index']))
+            assert x['k']==1
+            out[x['model']]['singleton']=dict(index=x['index'],RH=x['main'],
+                predicted=float(r['pred']),top=x['top'],base=x['before'],
+                fixed=x['fixed'],pred_fixed=float(r['pred_fixed']))
     (ROOT/'comparison.json').write_text(json.dumps(out,indent=2,allow_nan=False),encoding='utf8')
     return out
 if __name__=='__main__':build(sys.argv[1:] or ALL)
