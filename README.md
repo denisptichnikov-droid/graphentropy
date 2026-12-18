@@ -6,6 +6,7 @@
 
 ## Материалы
 
+- [Квадратичная асимптотика направленной кривизны](docs/Directional.md) и [прогноз по исходным весам для восьми контекстов Stories110M](work/tail/forecast_110M.csv)
 - [Влияние хвоста и доказательства](docs/Ricci_Tail_Proofs.md) и [ограничения на восстановление кривизны по одной геодезической](docs/Ricci_Identifiability.md)
 - [Анизотропия Риччи](docs/Ricci_Anisotropy.md), [геометрия Фишера](docs/Fisher_Geometry.md) и [геометрия скрытых состояний](docs/Neural_Geometry.md)
 - [Протокол измерений](work/tail/design.md) и [данные для воспроизведения](DATA.md)
