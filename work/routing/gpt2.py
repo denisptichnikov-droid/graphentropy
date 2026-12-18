@@ -22,11 +22,12 @@ OUT=HERE/"gpt2.csv"
 
 
 def get(name,limit,sha=None):
+    """Read pinned GPT-2 assets with SHA verification for the tensor file."""
     f=CACHE/name
     for attempt in range(3):
         try:
             if not f.exists() or attempt:
-                with urllib.request.urlopen(URL+name+"?download=true",timeout=75) as r, f.open("wb") as w:
+                with urllib.request.urlopen(URL+name+("?download=true" if attempt==0 else ""),timeout=75) as r, f.open("wb") as w:
                     while True:
                         block=r.read(1024**2)
                         if not block: break

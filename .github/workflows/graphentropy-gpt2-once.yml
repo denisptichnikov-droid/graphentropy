@@ -8,8 +8,8 @@ permissions:
 jobs:
   measure:
     if: github.event.head_commit.message == 'Evaluate GPT-2 on the fixed 25 percent router'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
     env:
       OMP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '2'
@@ -23,6 +23,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/venv"
           source "$RUNNER_TEMP/venv/bin/activate"
-          python -m pip install --disable-pip-version-check --quiet --only-binary=:all: numpy==2.2.6 safetensors==0.5.3 tokenizers==0.21.4
+          python -m pip install --disable-pip-version-check --quiet --only-binary=:all: numpy==2.3.5 safetensors==0.5.3 tokenizers==0.21.4
+          python --version
           python -B prepare_data.py --models texts --download
           python -B -u work/routing/gpt2.py
