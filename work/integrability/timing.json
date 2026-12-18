@@ -1,0 +1,253 @@
+{
+  "model": "42M",
+  "domain": "stories",
+  "batch_size": 8,
+  "threads": 2,
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "blas": [
+    {
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 2
+    },
+    {
+      "internal_api": "openblas",
+      "version": "0.3.30",
+      "num_threads": 2
+    }
+  ],
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "seed": 20261218,
+  "warmup": 2,
+  "repeats_per_batch": 15,
+  "timing": "Wall time after clean trace, p, q, diagonal, rays and ridge fit. Ratios use medians of independently timed calls.",
+  "batches": [
+    {
+      "ids": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ],
+      "tokens": 24,
+      "ms_per_batch": {
+        "v0": {
+          "q25": 49.016278,
+          "median": 53.594201,
+          "q75": 57.186173
+        },
+        "potential_path": {
+          "q25": 83.8557925,
+          "median": 89.514486,
+          "q75": 105.40489450000001
+        },
+        "ordered": {
+          "q25": 157.429679,
+          "median": 169.535142,
+          "q75": 183.993592
+        },
+        "potential_path_without_v0": {
+          "q25": 30.408119499999998,
+          "median": 33.927009,
+          "q75": 36.3729965
+        },
+        "ordered_without_v0": {
+          "q25": 103.113271,
+          "median": 108.494463,
+          "q75": 114.5473085
+        }
+      },
+      "ordered_over_potential": 1.8939408533273598,
+      "ordered_over_potential_without_v0": 3.1978788050546987,
+      "v0_fraction": {
+        "potential_path": 0.5987209824340609,
+        "ordered": 0.31612443513333655
+      }
+    },
+    {
+      "ids": [
+        1,
+        3,
+        5,
+        7,
+        9,
+        11,
+        13,
+        15
+      ],
+      "tokens": 23,
+      "ms_per_batch": {
+        "v0": {
+          "q25": 55.301442,
+          "median": 64.852571,
+          "q75": 72.0694145
+        },
+        "potential_path": {
+          "q25": 90.96451300000001,
+          "median": 107.139788,
+          "q75": 122.07248999999999
+        },
+        "ordered": {
+          "q25": 175.9938855,
+          "median": 190.051808,
+          "q75": 214.6046485
+        },
+        "potential_path_without_v0": {
+          "q25": 36.8937835,
+          "median": 42.115455,
+          "q75": 44.85564
+        },
+        "ordered_without_v0": {
+          "q25": 143.229224,
+          "median": 172.443502,
+          "q75": 182.895821
+        }
+      },
+      "ordered_over_potential": 1.77386768769787,
+      "ordered_over_potential_without_v0": 4.094542063002763,
+      "v0_fraction": {
+        "potential_path": 0.6053080019161509,
+        "ordered": 0.34123627490036823
+      }
+    },
+    {
+      "ids": [
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ],
+      "tokens": 24,
+      "ms_per_batch": {
+        "v0": {
+          "q25": 51.058411,
+          "median": 57.480365,
+          "q75": 67.4822175
+        },
+        "potential_path": {
+          "q25": 87.80920850000001,
+          "median": 95.43568,
+          "q75": 116.413744
+        },
+        "ordered": {
+          "q25": 165.0631585,
+          "median": 190.267247,
+          "q75": 232.1246875
+        },
+        "potential_path_without_v0": {
+          "q25": 31.246278000000004,
+          "median": 35.261427,
+          "q75": 45.898844499999996
+        },
+        "ordered_without_v0": {
+          "q25": 120.828089,
+          "median": 144.725785,
+          "q75": 196.320939
+        }
+      },
+      "ordered_over_potential": 1.993669946083058,
+      "ordered_over_potential_without_v0": 4.104365515326422,
+      "v0_fraction": {
+        "potential_path": 0.6022942886769392,
+        "ordered": 0.30210330945714475
+      }
+    },
+    {
+      "ids": [
+        17,
+        19,
+        21,
+        23,
+        25,
+        27,
+        29,
+        31
+      ],
+      "tokens": 23,
+      "ms_per_batch": {
+        "v0": {
+          "q25": 42.008443,
+          "median": 46.961936,
+          "q75": 55.8573065
+        },
+        "potential_path": {
+          "q25": 72.215146,
+          "median": 93.105171,
+          "q75": 111.4996055
+        },
+        "ordered": {
+          "q25": 135.838169,
+          "median": 171.336238,
+          "q75": 204.256345
+        },
+        "potential_path_without_v0": {
+          "q25": 27.742297,
+          "median": 28.726334,
+          "q75": 32.6081255
+        },
+        "ordered_without_v0": {
+          "q25": 86.91315599999999,
+          "median": 112.325393,
+          "q75": 136.0736325
+        }
+      },
+      "ordered_over_potential": 1.8402440612025728,
+      "ordered_over_potential_without_v0": 3.9101889228190414,
+      "v0_fraction": {
+        "potential_path": 0.5043966462399817,
+        "ordered": 0.2740922559534662
+      }
+    }
+  ],
+  "max_abs_error_vs_csv": {
+    "v0": 0.0,
+    "potential_path": 0.0,
+    "ordered": 0.0,
+    "potential_path_without_v0": 0.0,
+    "ordered_without_v0": 0.0
+  },
+  "overall": {
+    "ms_per_batch": {
+      "v0": {
+        "q25": 47.94723275,
+        "median": 55.727162500000006,
+        "q75": 64.8861675
+      },
+      "potential_path": {
+        "q25": 83.99614724999999,
+        "median": 95.224608,
+        "q75": 114.56913025
+      },
+      "ordered": {
+        "q25": 157.600754,
+        "median": 181.72799650000002,
+        "q75": 206.92860825
+      },
+      "potential_path_without_v0": {
+        "q25": 29.813241,
+        "median": 33.962566499999994,
+        "q75": 42.550481000000005
+      },
+      "ordered_without_v0": {
+        "q25": 104.59906125,
+        "median": 125.8612565,
+        "q75": 169.78038075
+      }
+    },
+    "ordered_over_potential": 1.9084142252389216,
+    "ordered_over_potential_without_v0": 3.7058817831096484,
+    "v0_fraction": {
+      "potential_path": 0.5852180824939706,
+      "ordered": 0.3066514987964444
+    }
+  }
+}
