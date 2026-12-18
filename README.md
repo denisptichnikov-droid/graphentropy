@@ -35,7 +35,13 @@ python -B work/tail/verify.py
 python -B work/tail/launch.py 260K all 1 3
 python -B work/tail/launch.py 15M all 2 3
 python -B work/tail/launch.py 42M all 2 3
+python -B work/tail/forecast_limit.py 110M 8
+python -B work/tail/forecast_limit.py 110M 48
+python -B work/tail/singleton.py
 python -B work/tail/launch.py 110M all 2 3
+python -B work/tail/check_forecast.py
+python -B work/tail/quadratic.py
+python -B work/tail/quadratic.py 260K 15M 42M
 python -B work/tail/stats.py 260K 15M 42M 110M
 ```
 
@@ -48,6 +54,10 @@ python -B prepare_data.py --download --models Smol
 python -B work/smol/prepare_smol.py
 python -B work/gpt2mini/prepare_gpt2.py --fetch
 python -B work/tail/external.py Smol GPT2
+python -B work/tail/quadratic.py Smol
+python -B work/tail/reframe.py 42M 110M Smol GPT2
+python -B work/tail/comparison.py
+python -B work/tail/figures.py
 ```
 
 Наблюдения относятся к метрике выходного распределения на свободных координатах декодера. Редкость определяется условной вероятностью токена в данном контексте. Влияние частоты токена при обучении и причинная связь с качеством ответов требуют отдельных проверок.
