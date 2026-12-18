@@ -29,3 +29,9 @@ node work/propagate/control260.js
 The two panels share a fixed model, a single draw of eight transverse directions per window and two radii. The input coefficient for the first step is measured from the unmodified next state, so even the basic forecast needs this one unperturbed transition. Neither the final state nor its perturbed versions enter the basic forecast. The upper bound on the Gram vs QR discrepancy is checked for every volume.
 
 [Geodesic derivation and a counterexample](../../docs/Propagation_Theory.md)
+
+## Recheck without any model download
+
+From the repository root, run `node work/propagate/control260.js --check-results` to fit the regressions and recalculate the ranks, paired intervals and matched comparison from the published CSV files. This checks the statistical summaries. The full command above additionally reconstructs the forward passes, validates the older Python reference and overwrites the generated CSV and JSON files.
+
+The paired follow-up keeps the 64 even TinyStories IDs and the same random draws before projection. It drops the final period, which changes the identity and position of the final token. It was added after examining the first results. See the [Russian report](../../docs/Propagation.md).

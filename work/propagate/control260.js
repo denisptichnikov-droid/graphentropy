@@ -387,11 +387,96 @@ function reference(net,ts,ref){
   return {contexts:ref.length,entropyPeakMaxError:err,ricciCases:Math.min(ref.length,4),ricciMaxError:ricError}
 }
 
+function signs(train,test){
+  const n=test.length
+  const forecasts={plainRic:test.map(r=>r.score_r),
+    alwaysShrink:test.map(()=>-1),positive:test.map(()=>1),
+    firstGain:test.map(r=>r.first), base:predict(train,test,'base','small'),
+    augmented:predict(train,test,'ric','small'), one:predict(train,test,'first','small')}
+  const score={}
+  const hit=a=>a.map((v,i)=>Number(Math.sign(v)===Math.sign(test[i].small)))
+  const total=a=>a.reduce((x,y)=>x+y)
+  const ref=hit(forecasts.plainRic)
+  for(const [key,p] of Object.entries(forecasts)){
+    const h=hit(p)
+    const wins=total(h.map((v,i)=>Number(ref[i]>v)))
+    const losses=total(h.map((v,i)=>Number(ref[i]<v)))
+    let seed=762153
+    const changes=range(10000,()=>{
+      let v=0
+      for(let j=0;j<n;j++){
+        seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5
+        const k=Math.floor((seed>>>0)*n/4294967296)
+        v+=ref[k]-h[k]
+      }
+      return 100*v/n
+    })
+    score[key]={correct:total(h),wins,losses,ci_points:[quantile(changes,.025),quantile(changes,.975)]}
+  }
+  const strata={}
+  if(train===test){
+    for(const parity of [0,1]){
+      const group=test.filter(x=>x.id%2===parity)
+      strata[parity===0?'period':'trimmed']={n:group.length,
+        growth:group.filter(q=>q.small>0).length,
+        correct:group.filter(q=>q.score_r*q.small>0).length,
+        rho:rho(group.map(q=>q.score_r),group.map(q=>q.small))}
+    }
+  }
+  return {score,strata}
+}
+
+// Post hoc matched follow-up. Keep the seed tied to the story, remove the final period.
+function matched(full,cropped){
+  const original=full.filter(r=>r.id%2===0)
+  if(original.length!==64 || cropped.length!==64 || !original.every((r,i)=>r.id===cropped[i].id))
+    throw Error('unpaired controls')
+  const diff=k=>original.map((r,i)=>cropped[i][k]-r[k])
+  const describe=rows=>{
+    const v=k=>rows.map(r=>r[k])
+    return {gain:median(v('small')),predictedGrow:rows.filter(r=>r.score_r>0).length,
+      grow:rows.filter(r=>r.small>0).length, correct:rows.filter(r=>r.score_r*r.small>0).length,
+      rho:rho(v('score_r'),v('small')),entropy:median(v('entropy'))}
+  }
+  const growth=diff('small'), pred=diff('score_r')
+  return {withPeriod:describe(original),withoutPeriod:describe(cropped),
+    medianDelta:median(growth),deltaPositive:growth.filter(v=>v>0).length,
+    rhoDelta:rho(growth,pred),correctDelta:growth.filter((a,i)=>a*pred[i]>0).length,
+    changed:original.filter((r,i)=>r.small*cropped[i].small<0).length}
+}
+
 // Command-line runner. Numerical core above also runs in a standalone V8 isolate.
 if(typeof require!=='undefined' && require.main===module){
   const fs=require('node:fs'),path=require('node:path')
   const {createHash}=require('node:crypto')
   const read=name=>fs.readFileSync(path.join(__dirname,'..',name))
+  if(process.argv.includes('--check-results')){
+    const loadCSV=file=>{
+      const [header,...lines]=read('propagate/'+file).toString().trim().split(/\r?\n/)
+      const keys=header.split(',')
+      return lines.map(l=>{
+        const values=l.split(',').map(Number)
+        if(values.length!==keys.length || !values.every(Number.isFinite))throw Error('invalid CSV')
+        return Object.fromEntries(keys.map((k,i)=>[k,values[i]]))
+      })
+    }
+    const a=loadCSV('control260_stories.csv'), b=loadCSV('control260_plays.csv')
+    const m=loadCSV('control260_cropped.csv')
+    const output={...report([...a,...b]),signs:{stories:signs(a,a),plays:signs(a,b)},matched:matched(a,m)}
+    const expected=JSON.parse(read('propagate/control260.json').toString())
+    const compare=(x,y,path)=>{
+      if(x===y)return
+      if(typeof x==='number' && Math.abs(x-y)<1e-10)return
+      if(x && y && typeof x==='object' && typeof y==='object'){
+        for(const [k,v] of Object.entries(x))compare(v,y[k],path+'.'+k)
+        return
+      }
+      throw Error('Mismatch: '+path)
+    }
+    compare(output,expected,'scores')
+    console.log('PASS: two forecast panels and paired follow-up, using saved measurements.')
+    return
+  }
   function checked(name,digest){
     const value=read(name)
     if(createHash('sha256').update(value).digest('hex')!==digest)throw Error('wrong digest: '+name)
@@ -413,8 +498,12 @@ if(typeof require!=='undefined' && require.main===module){
     const id=j<128?48+j:j-128
     return measure(net,j<128?ts[id].slice(0,24-id%2):sh[id],id,Number(j>=128))
   })
-  const results={validation,...report(rows)}
+  const train=rows.slice(0,128)
+  const results={validation,...report(rows),signs:{stories:signs(train,train),plays:signs(train,rows.slice(128))}}
+  const cropped=range(64,i=>measure(net,ts[48+2*i].slice(0,23),48+2*i,0))
+  results.matched=matched(train,cropped)
   const save=(file,data)=>fs.writeFileSync(path.join(__dirname,file),data)
+  save('control260_cropped.csv',csv(cropped))
   save('control260_stories.csv',csv(rows.slice(0,128)))
   save('control260_plays.csv',csv(rows.slice(128)))
   save('control260.json',JSON.stringify(results,null,2)+'\n')

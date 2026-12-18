@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="580" viewBox="0 0 1140 580" role="img" aria-labelledby="name desc">
+<title id="name">Объём пучка в Stories260K и добавочная точность прогнозов</title>
+<desc id="desc">Слева медиана логарифма поперечного усиления на одно направление. Справа изменение средней абсолютной ошибки. Отрезки показывают процентильные интервалы по окнам.</desc>
+<rect width="1140" height="580" rx="12" fill="#fbfcfe"/>
+<g font-family="DejaVu Sans, Arial, sans-serif">
+<text x="36" y="47" font-size="27" fill="#122c40" font-weight="700" text-anchor="start">Stories260K    /    возмущение после второго блока</text>
+<circle cx="42" cy="85" r="6" fill="#08796d"/>
+<text x="58" y="91" font-size="16" fill="#142c40" font-weight="400" text-anchor="start">TinyStories · 128 окон, перекрёстная проверка</text>
+<circle cx="535" cy="85" r="6" fill="#365ba7"/>
+<text x="551" y="91" font-size="16" fill="#142c40" font-weight="400" text-anchor="start">Шекспир · 64 окна, перенос без переобучения</text>
+<path d="M36 116 L1104 116" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="36" y="155" font-size="20" fill="#142c40" font-weight="700" text-anchor="start">Поперечное усиление</text>
+<text x="36" y="183" font-size="16" fill="#526779" font-weight="400" text-anchor="start">Медиана ln(V / V₂) / 8</text>
+<text x="531" y="155" font-size="20" fill="#142c40" font-weight="700" text-anchor="start">Изменение точности прогноза</text>
+<text x="531" y="183" font-size="16" fill="#526779" font-weight="400" text-anchor="start">Снижение MAE относительно базовой модели, %</text>
+<path d="M92 402.72727272727275 L457 402.72727272727275" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="80" y="407.72727272727275" font-size="14" fill="#526779" font-weight="400" text-anchor="end">−0,40</text>
+<path d="M92 366.3636363636364 L457 366.3636363636364" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="80" y="371.3636363636364" font-size="14" fill="#526779" font-weight="400" text-anchor="end">−0,20</text>
+<path d="M92 330 L457 330" fill="none" stroke="#687d91" stroke-width="1"/>
+<text x="80" y="335" font-size="14" fill="#526779" font-weight="400" text-anchor="end">0,00</text>
+<path d="M92 293.6363636363636 L457 293.6363636363636" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="80" y="298.6363636363636" font-size="14" fill="#526779" font-weight="400" text-anchor="end">0,20</text>
+<path d="M92 257.27272727272725 L457 257.27272727272725" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="80" y="262.27272727272725" font-size="14" fill="#526779" font-weight="400" text-anchor="end">0,40</text>
+<text x="104" y="460" font-size="16" fill="#526779" font-weight="400" text-anchor="middle">2</text>
+<text x="218" y="460" font-size="16" fill="#526779" font-weight="400" text-anchor="middle">3</text>
+<text x="332" y="460" font-size="16" fill="#526779" font-weight="400" text-anchor="middle">4</text>
+<text x="446" y="460" font-size="16" fill="#526779" font-weight="400" text-anchor="middle">5</text>
+<text x="275" y="488" font-size="15" fill="#526779" font-weight="400" text-anchor="middle">После блока</text>
+<path d="M104 330 L218 355.5309849398499" fill="none" stroke="#08796d" stroke-width="3"/>
+<path d="M218 355.5309849398499 L332 385.56268957641635" fill="none" stroke="#08796d" stroke-width="3"/>
+<path d="M332 385.56268957641635 L446 410.4267441973957" fill="none" stroke="#08796d" stroke-width="3"/>
+<circle cx="104" cy="330" r="5" fill="#08796d"/>
+<circle cx="218" cy="355.5309849398499" r="5" fill="#08796d"/>
+<circle cx="332" cy="385.56268957641635" r="5" fill="#08796d"/>
+<circle cx="446" cy="410.4267441973957" r="5" fill="#08796d"/>
+<path d="M104 330 L218 241.52190910472686" fill="none" stroke="#365ba7" stroke-width="3"/>
+<path d="M218 241.52190910472686 L332 271.03810854192716" fill="none" stroke="#365ba7" stroke-width="3"/>
+<path d="M332 271.03810854192716 L446 290.7393128661824" fill="none" stroke="#365ba7" stroke-width="3"/>
+<circle cx="104" cy="330" r="5" fill="#365ba7"/>
+<circle cx="218" cy="241.52190910472686" r="5" fill="#365ba7"/>
+<circle cx="332" cy="271.03810854192716" r="5" fill="#365ba7"/>
+<circle cx="446" cy="290.7393128661824" r="5" fill="#365ba7"/>
+<path d="M491 145 L491 482" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<path d="M745.8571428571429 210 L745.8571428571429 430" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="745.8571428571429" y="458" font-size="14" fill="#526779" font-weight="400" text-anchor="middle">−5</text>
+<path d="M824.4285714285714 210 L824.4285714285714 430" fill="none" stroke="#607385" stroke-width="1.6"/>
+<text x="824.4285714285714" y="458" font-size="14" fill="#526779" font-weight="400" text-anchor="middle">0</text>
+<path d="M903 210 L903 430" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="903" y="458" font-size="14" fill="#526779" font-weight="400" text-anchor="middle">5</text>
+<path d="M981.5714285714286 210 L981.5714285714286 430" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="981.5714285714286" y="458" font-size="14" fill="#526779" font-weight="400" text-anchor="middle">10</text>
+<text x="531" y="250" font-size="15" fill="#142c40" font-weight="500" text-anchor="start">Риччи</text>
+<path d="M768.3183562961221 233 L832.0677469483063 233" fill="none" stroke="#08796d" stroke-width="2.7"/>
+<circle cx="801.5457632998125" cy="233" r="5" fill="#08796d"/>
+<text x="1103" y="238" font-size="15" fill="#08796d" font-weight="600" text-anchor="end">−1,5%</text>
+<path d="M764.2533263825558 257 L812.1988694282397 257" fill="none" stroke="#365ba7" stroke-width="2.7"/>
+<circle cx="790.1652491162397" cy="257" r="5" fill="#365ba7"/>
+<text x="1103" y="262" font-size="15" fill="#365ba7" font-weight="600" text-anchor="end">−2,2%</text>
+<text x="531" y="323" font-size="15" fill="#142c40" font-weight="500" text-anchor="start">Сечения</text>
+<path d="M768.4114500666581 306 L838.8511208915872 306" fill="none" stroke="#08796d" stroke-width="2.7"/>
+<circle cx="805.1005601068642" cy="306" r="5" fill="#08796d"/>
+<text x="1103" y="311" font-size="15" fill="#08796d" font-weight="600" text-anchor="end">−1,2%</text>
+<path d="M710.2456948516912 330 L819.1311225565609 330" fill="none" stroke="#365ba7" stroke-width="2.7"/>
+<circle cx="768.2077835123372" cy="330" r="5" fill="#365ba7"/>
+<text x="1103" y="335" font-size="15" fill="#365ba7" font-weight="600" text-anchor="end">−3,6%</text>
+<text x="531" y="396" font-size="15" fill="#142c40" font-weight="500" text-anchor="start">Отклик блока 3</text>
+<path d="M786.1673324984878 379 L989.8788343159644 379" fill="none" stroke="#08796d" stroke-width="2.7"/>
+<circle cx="893.0227396556037" cy="379" r="5" fill="#08796d"/>
+<text x="1103" y="384" font-size="15" fill="#08796d" font-weight="600" text-anchor="end">+4,4%</text>
+<path d="M775.0357126802438 403 L992.3872045977351 403" fill="none" stroke="#365ba7" stroke-width="2.7"/>
+<circle cx="885.4234323300833" cy="403" r="5" fill="#365ba7"/>
+<text x="1103" y="408" font-size="15" fill="#365ba7" font-weight="600" text-anchor="end">+3,9%</text>
+<text x="866" y="488" font-size="15" fill="#526779" font-weight="400" text-anchor="middle">Правее нуля — меньше ошибка</text>
+<path d="M36 509 L1104 509" fill="none" stroke="#d8e1e9" stroke-width="1"/>
+<text x="36" y="538" font-size="14" fill="#526779" font-weight="400" text-anchor="start">Для каждого признака базовую модель обучали заново. Отрезки показывают 95%-е интервалы при фиксированных прогнозах.</text>
+<text x="36" y="561" font-size="14" fill="#526779" font-weight="400" text-anchor="start">В расчёте использованы все 512 токенов. Эти данные относятся только к Stories260K.</text>
+</g></svg>
