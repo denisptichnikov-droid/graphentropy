@@ -49,6 +49,7 @@ def prepare():
     used=set()
     out={}
     for i,task in enumerate(REVS):
+        start=time.perf_counter()
         rng=np.random.default_rng(20261218+i)
         samples=[]
         digests=[]
