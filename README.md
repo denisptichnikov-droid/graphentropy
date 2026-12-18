@@ -9,6 +9,8 @@
 - [Влияние хвоста и доказательства](docs/Ricci_Tail_Proofs.md) и [ограничения на восстановление кривизны по одной геодезической](docs/Ricci_Identifiability.md)
 - [Анизотропия Риччи](docs/Ricci_Anisotropy.md), [геометрия Фишера](docs/Fisher_Geometry.md) и [геометрия скрытых состояний](docs/Neural_Geometry.md)
 - [Протокол измерений](work/tail/design.md) и [данные для воспроизведения](DATA.md)
+- [Ранние эксперименты с нейросетями](work/lm/README.md), [Фишером](work/fisher/README.md) и [анизотропией](work/aniso/README.md)
+- [Отклик GraphRAG на изменения графа](graphrag/README.md) с обезличенными числовыми таблицами и проверкой сводных результатов
 
 ## Запуск
 
