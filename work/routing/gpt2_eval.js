@@ -66,5 +66,9 @@ if(require.main===module) {
     metrics.time=benchmark(model,x,new Float64Array(b.buffer,b.byteOffset,b.byteLength/8),50257);
     console.log("TIME_RESULT",JSON.stringify(metrics.time));
   }
-  fs.writeFileSync(path.join(__dirname,"gpt2_result.json"),JSON.stringify(metrics,null,2)+"\n");
+  if(metrics.time) {
+    fs.writeFileSync(path.join(__dirname,"timing.json"),JSON.stringify(metrics.time,null,2)+"\n");
+    delete metrics.time;
+  }
+  fs.writeFileSync(path.join(__dirname,"gpt2_score.json"),JSON.stringify(metrics,null,2)+"\n");
 }
