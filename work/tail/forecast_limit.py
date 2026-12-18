@@ -7,8 +7,12 @@ from math import log,log1p
 def forecast(label='110M',count=8):
     W,U,Z=data(label)
     V,d=W.shape
-    out=ROOT/f'forecast_{label}.csv'
+    if not 1<=count<=len(Z): raise ValueError('Invalid context count')
+    out=ROOT/(f'forecast_{label}.csv' if count==8 else f'forecast_{label}_{count}.csv')
     rows=read(out) if out.exists() else []
+    initial=ROOT/f'forecast_{label}.csv'
+    if not rows and count>8 and initial.exists():
+        rows=read(initial)
     done=set(int(r['index']) for r in rows)
     for i in range(count):
         if i in done: continue

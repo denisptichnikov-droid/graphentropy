@@ -22,6 +22,9 @@ def panel(lab,n=48):
         top=abs(get('top','RH')-b)
         a=get(orig,'K',J);k=get(trial,'K',J)
         t1=get(trial,'TV');dc=delta-top
+        if trial=='main':
+            # With one retained token the baseline is the identical distribution.
+            dc[h==1]=0.
         def sub(x):return med(x) if len(x) else None
         fix=abs(get(trial,'Rfix')-b) if allx[I[0],trial]['Rfix'] else np.array([])
         out=dict(model=lab,trial=trial,n=len(I),d=int(d[0]),V=int(get(trial,'V')[0]),
@@ -33,6 +36,7 @@ def panel(lab,n=48):
               sign=int((b*r<0).sum()),pos2neg=int(((b>0)&(r<0)).sum()),
               neg2pos=int(((b<0)&(r>0)).sum()),pos0=int((b>0).sum()),pos1=int((r>0).sum()),
               excess=med(dc),excessCI=medianCI(dc),win=int((dc>0).sum()),
+              equal_by_design=int(sum(h==1)) if trial=='main' else 0,
               fixed=sub(fix),angle=med(get(trial,'angle')) if len(fix) else None,
               cond0=med(get(orig,'cond')),cond1=med(get(trial,'cond')),
               condmax=max(get(trial,'cond')),ortho_max=max(get(trial,'orth')),
