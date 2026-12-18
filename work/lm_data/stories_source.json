@@ -1,0 +1,22 @@
+{
+  "dataset": "TinyStoriesV2-GPT4-valid.txt",
+  "authors": "Ronen Eldan, Yuanzhi Li",
+  "canonical_url": "https://huggingface.co/datasets/roneneldan/TinyStories/blob/main/TinyStoriesV2-GPT4-valid.txt",
+  "mirror": "https://github.com/ball-out-of-tune/train-tinystories-and-openwebtext-cs336-assignment1-/blob/7ad606d2da5cc2695d03a3637932e3ec95414c4c/data/TinyStoriesV2-GPT4-valid.txt",
+  "mirror_git_blob_sha1": "485b1c3ece0e5c88adb9d4a59f2dc7b5863c21a3",
+  "mirror_size_bytes": 22502601,
+  "full_sha256": "6874bae9a4c1a4e7edcf0e53b86c17817e9cf881fc75ff2368da457b80c0585d",
+  "matching_hf_lfs_oid_from_independent_github_redirect": true,
+  "redirect_record_url": "https://github.com/MIHA0102/_cs336/blob/6be0d44033eabd60bdd999d876710a58a9adb311/data/TinyStoriesV2-GPT4-valid.txt",
+  "selection": "Split at <|endoftext|>, omit first partial document, take indices 1 through 256 inclusive (zero-based), strip outer whitespace, save one JSON object with text per line. All 256 texts distinct. This is a fixed contiguous subset, not a random sample.",
+  "validation": "Entire GitHub mirror read in 18 slices, rejoined using LF. Full byte count matched GitHub metadata. SHA-256 matched the Hugging Face LFS content identifier in a separate archived redirect for the same validation filename. The Hugging Face server was not queried directly. Filename and matching hash establish provenance, not independence from any particular model's training set. In particular, overlap between the earlier TinyStories collection and V2 has not been excluded.",
+  "license": "The two GitHub mirrors do not establish dataset redistribution rights. Dataset license not independently verified. Keep this evaluation subset local. For a public release use the provenance, hashes and sampling procedure rather than the texts, and consult the original dataset card.",
+  "subset": {
+    "records": 256,
+    "unique": 256,
+    "minimum_length": 429,
+    "maximum_length": 2324,
+    "sha256": "5213e1040428f2043ec704e6e4e3eb3bac69ee67e04774a9db20e8d9b2ef573b",
+    "size_bytes": 205087
+  }
+}

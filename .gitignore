@@ -21,7 +21,7 @@ __pycache__/
 *.zip
 work/gpt2mini/data/
 work/lm_data/*.jsonl
-work/lm_data/input.txt
+work/lm_data/*.txt
 work/smol/tokenizer.json
 work/lm/states/
 work/aniso/operators/

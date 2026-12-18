@@ -1,0 +1,17 @@
+{
+  "dataset": "Tiny Shakespeare",
+  "author": "William Shakespeare",
+  "repository": "karpathy/char-rnn",
+  "commit": "6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e",
+  "path": "data/tinyshakespeare/input.txt",
+  "encoding": "ASCII / UTF-8, LF",
+  "git_blob_sha1": "7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+  "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "size_bytes": 1115394,
+  "unique_chars": 65,
+  "lines": 40000,
+  "url": "https://github.com/karpathy/char-rnn/blob/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt",
+  "raw_url": "https://raw.githubusercontent.com/karpathy/char-rnn/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt",
+  "git_blob_url": "https://api.github.com/repos/karpathy/char-rnn/git/blobs/7dcb3a2d4cc3b48b6283dd46870bfeb78f88aac9",
+  "vocabulary_sorted": "\n !$&',-.3:;?ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+}

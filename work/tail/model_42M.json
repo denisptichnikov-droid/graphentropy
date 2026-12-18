@@ -1,0 +1,15 @@
+{
+  "d": 512,
+  "hidden": 1376,
+  "layers": 8,
+  "heads": 8,
+  "kvheads": 8,
+  "vocab": 32000,
+  "max_context": 1024,
+  "parameters": 41689600,
+  "sha256": "9f65a1000e17d0bc167dd6332e0ce5119a0222a3d920cead5bce413bfab2ee7b",
+  "sha256_contexts": "bd447077a29691894066675c6fa37fe33454658c39496e20fefcac22eed9c018",
+  "max_batch_logit_error": 2.842170943040401e-14,
+  "median_peak": 0.6828863994569676,
+  "median_entropy": 0.9870089323583443
+}

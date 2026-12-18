@@ -1,0 +1,46 @@
+{
+  "origin": "https://raw.githubusercontent.com/magni-hq/readme-lm/cc124cd4c4ca2452cbe25f8f77c6d0471897d68b/gpt2/",
+  "revision": "cc124cd4c4ca2452cbe25f8f77c6d0471897d68b",
+  "input_sha256": "5213e1040428f2043ec704e6e4e3eb3bac69ee67e04774a9db20e8d9b2ef573b",
+  "weights_sha256": "00521ccdf31e499dc48d96c1fb3bad94007948d05e947e58a09105ad5a1f75d0",
+  "tokenizer_sha256": "72799b33720186d1268fbd92361fe54a28d1fd084f99cfa84d1376f1bdaa8577",
+  "num_parameters": 124439808,
+  "hidden": 768,
+  "dimension": 767,
+  "vocab": 50257,
+  "samples": 48,
+  "length": 24,
+  "projection_max_error": 5.968558980384842e-13,
+  "causal_max_error": 2.1316282072803006e-13,
+  "nll_nats": 2.806001655161799,
+  "top1": 0.4375,
+  "median_nll_nats": 2.165514459004641,
+  "top5": [
+    " to",
+    " it",
+    " the",
+    " this",
+    " that"
+  ],
+  "shapes": {
+    "W": [
+      50257,
+      767
+    ],
+    "U": [
+      48,
+      767
+    ],
+    "Z": [
+      48,
+      50257
+    ],
+    "bias": [
+      50257
+    ]
+  },
+  "seconds": 14.466,
+  "numpy": "2.5.1",
+  "python": "3.14.6",
+  "npz_sha256": "a92491e641774ab2fcc21a4be31925a35a8884c1612d3cff443bd3a11bed943b"
+}
