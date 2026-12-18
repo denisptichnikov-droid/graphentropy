@@ -1,7 +1,6 @@
 """Frozen shared projections and deterministic multiclass ridge heads."""
 import numpy as np
 from data import N,M,norm
-from adapter import design,setup
 
 METHODS=("Full","Random64","P32","P64","P128","FastP64","G32","G64","G128","Rewire64",
          "Anchor64","LocalP64","LocalG64")
@@ -116,9 +115,14 @@ def input_X(d,which):
 def run(method,datasets):
     # Timing boundaries explicitly exclude every test transform.
     from time import perf_counter as clock
-    t=clock()
-    x={key:input_X(d,slice(0,N+M)) for key,d in datasets.items()}
+    x={}
+    prep={}
+    for key,d in datasets.items():
+        t=clock()
+        x[key]=input_X(d,slice(0,N+M))
+        prep[key]=clock()-t
     tasks=list(x)
+    t=clock()
     mapper=None
     if not method.startswith("Local"):
         mapper=make(method,None if method=="Full" else np.concatenate([x[k][:N] for k in tasks[:2]]))
@@ -133,6 +137,6 @@ def run(method,datasets):
         y=datasets[task]["y"][:N+M]
         desc,head=train_head(f,y[N:],y)
         end=clock()
-        costs[task]=[pr-start,end-pr]
+        costs[task]=[pr-start+prep[task],end-pr]
         heads[task]=(mapping,desc,head)
     return heads,init,costs

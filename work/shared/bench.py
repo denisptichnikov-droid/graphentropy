@@ -26,7 +26,9 @@ def evaluate(y,p):
 
 
 def logrecord(name,record):
-    print("SHARED",name,json.dumps(record,separators=(",",":"),allow_nan=False),flush=True)
+    data=json.dumps(record,separators=(",",":"),allow_nan=False)
+    for i in range(0,len(data),3000):
+        print("SHARED",name,i,data[i:i+3000],flush=True)
 
 
 def linear_scores(datasets):

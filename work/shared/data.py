@@ -52,7 +52,6 @@ def prepare():
         rng=np.random.default_rng(20261218+i)
         samples=[]
         digests=[]
-        start=time.perf_counter()
         seconds=0.
         for split,n in [("train",N+M),("dev" if task=="sst2" else "test",T)]:
             data,digest=source(task,split)
