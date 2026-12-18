@@ -34,6 +34,13 @@ def panel(tag):
     data["length2"] = data["length"]**2
     for name in ("ric", "score_r", "sect", "score_k", "length2", "bend"):
         data["as_"+name] = np.arcsinh(data[name])
+    # Translated centers use their own displacement, independent of the block stride.
+    data["shift_length2"] = (.05 * data["nu"])**2
+    data["as_shift_length2"] = np.arcsinh(data["shift_length2"])
+    for suffix, curvature in (("r", "ric"), ("k", "sect")):
+        name = "shift_score_" + suffix
+        data[name] = -.5 * data[curvature] * data["shift_length2"]
+        data["as_"+name] = np.arcsinh(data[name])
     for name in ("residual", "scale", "nu"):
         data["ln_"+name] = np.log(data[name])
     assert np.all(np.isfinite(list(data.values())))
@@ -83,19 +90,24 @@ def analyze(tag, data, train):
     pred = dict(id=data["id"].astype(int))
     for target, base in TARGETS.items():
         y = data[target]
-        fits = {"base": base, "ric": base+RIC, "sect": base+SEC,
-                "bend": base+SHAPE, "bend_ric": base+SHAPE+RIC}
+        prefix = "shift_" if target == "even" else ""
+        if prefix:
+            base = base + ["as_shift_length2"]
+        rc = ["as_ric", "as_shift_score_r"] if prefix else RIC
+        sc = ["as_sect", "as_shift_score_k"] if prefix else SEC
+        fits = {"base": base, "ric": base+rc, "sect": base+sc,
+                "bend": base+SHAPE, "bend_ric": base+SHAPE+rc}
         if target != "first":
-            fits.update(j1=base+DIRECT, j1_ric=base+DIRECT+RIC,
-                        j1_sect=base+DIRECT+SEC)
+            fits.update(j1=base+DIRECT, j1_ric=base+DIRECT+rc,
+                        j1_sect=base+DIRECT+sc)
         predictions = {key: forecast(train, data, features, target)
                        for key, features in fits.items()}
         err = {key: abs(f-y) for key, f in predictions.items()}
         if target == "small":
             pred.update(observed=y, **predictions)
         s = dict(base_mae=err["base"].mean(), sd=y.std(),
-                 raw_ric=raw(data, target, "score_r"),
-                 raw_sect=raw(data, target, "score_k"))
+                 raw_ric=raw(data, target, prefix+"score_r"),
+                 raw_sect=raw(data, target, prefix+"score_k"))
         for col in fits:
             if col == "base":
                 continue
