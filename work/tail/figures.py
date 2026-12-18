@@ -19,7 +19,7 @@ style={'font.family':'DejaVu Sans','axes.labelcolor':ink,'axes.edgecolor':edge,
        'font.size':10.2,'axes.titlesize':13,'axes.titleweight':'bold','axes.labelsize':10.5,
        'xtick.major.size':0,'ytick.major.size':0,'axes.axisbelow':True}
 plt.rcParams.update(style)
-names=dict(zip(ALL,['Stories260K','Stories15M','Stories42M','Stories110M','SmolLM2 135M','GPT-2 124M Q8']))
+names=dict(zip(ALL,['Stories260K','Stories15M','Stories42M','Stories110M','SmolLM2 135M','GPT-2 124M int8']))
 def labels(s,r1,r2):
     return [Line2D([0],[0],label=l,marker='o',ms=7,lw=0,color=c) for c,l in [(blue,s),(teal,r1),(gold,r2)]]
 def effects(out):
