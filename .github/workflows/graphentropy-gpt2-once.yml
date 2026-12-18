@@ -26,4 +26,3 @@ jobs:
           python -m pip install --disable-pip-version-check --quiet --only-binary=:all: numpy==2.2.6 safetensors==0.5.3 tokenizers==0.21.4
           python -B prepare_data.py --models texts --download
           python -B -u work/routing/gpt2.py
-          node work/routing/gpt2_eval.js

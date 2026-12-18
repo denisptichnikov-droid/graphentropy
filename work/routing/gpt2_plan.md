@@ -1,0 +1,11 @@
+# GPT-2 evaluation
+
+The routing rules were developed on the Stories checkpoints. This transfer test refits the two experts and the router exclusively on the first training partition of standard GPT-2 small. Use the published story numbers for 42M, 208 training and 384 evaluation, with GPT-2 BPE and the same alternating period convention where applicable. Token windows can differ. The intervened position is the last token after block 6 out of 12. Remove the constant coordinate direction for layer normalization and use centered norms in the path features.
+
+Primary rule is the same out-of-fold gain regression with a 25% batch budget, with no tuning on this checkpoint. Compare to matched_top, potential_path and the expected random budget, with the graph and 8-NN as secondary controls. The direction is fixed in advance. A smaller mean absolute error is preferred. Report failures as well as improvements. Measure the incremental cost from cached final distributions, path summaries and initial response. Include extraction of top-32, entropy, collision, sorting and dispatch for the mixed policy. The dense policy computes only the potential and its own prediction. No claim about end-to-end generation latency.
+
+## Additional linear head experiment
+
+Independently of the intervention labels, use fixed prefixes of lengths 9, 14 and 19 from the start of each of the same stories. Predict whether the first non-space character in the immediately following GPT-2 token is one of period, comma, exclamation mark, question mark, semicolon or colon. Empty stripped tokens count as negatives. The story is the splitting and resampling unit.
+
+With block 6 frozen, compare directly solved 768-dimensional ridge, the same method penalized by graph Dirichlet energy, a vertex-permuted graph, a fixed random projection, principal components and smooth graph coordinates in the leading 128-dimensional whitened PCA span. Primary coordinate comparison is 32 smooth axes versus 32 principal components using clipped squared probability error (Brier score). Use 4-fold grouped training CV for penalties, separate axes and graph per fold, 8 neighbors excluding the same story. A learned embedding can cost more to construct than the final solve. Compression here changes trainable parameters in the readout, not the transformer. No claim about end-to-end pretraining.
