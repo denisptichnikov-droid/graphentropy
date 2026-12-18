@@ -177,9 +177,9 @@ def stats(path):
                 radial=par.sum(1),norm_ratio=logs[:,-1]-logs[:,0],ln_residual=logs[:,0])
 
 
-def main():
+def main(timing_only=False):
     t0=time.perf_counter()
-    tok=Tokenizer.from_file(get("tokenizer.json",4_000_000))
+    tok=Tokenizer.from_file(get("tokenizer.json",4_000_000,"8414cab924d8b9b33013f0d221c5862f365ee9be39c5c2bfae8a5a9e970478a6"))
     assert tok.get_vocab_size()==N
     net=Net()
     raw=(WORK/"lm_data"/"TinyStoriesV2-GPT4-valid.txt").read_text("utf8")
@@ -195,6 +195,15 @@ def main():
         ids[i]=seq[idx-23:idx+1-i%2]
     assert not {tuple(ids[k][:23]) for k in range(48,256)} & {tuple(ids[k][:23]) for k in range(256,640)}
     print("prepared",len(ids),"windows")
+    if timing_only:
+        with (CACHE/"q.bin").open("wb") as f:
+            net.diag.astype("<f8").tofile(f)
+            for rem in (0,1):
+                for start in range(256+rem,640,16):
+                    keys=list(range(start,min(640,start+16),2))
+                    path=net.trace(np.array([ids[k] for k in keys]))
+                    net.read(path[:,-1]).astype("<f8").tofile(f)
+        return
     rows=[]
     maxdiff=0.
     with (CACHE/"q.bin").open("wb") as f:
@@ -246,8 +255,13 @@ def main():
 
 
 if __name__=="__main__":
-    net,aux,tok=main()
     import subprocess
+    import sys
+    if "--timing-only" in sys.argv:
+        main(timing_only=True)
+        subprocess.run(["node",str(HERE/"gpt2_eval.js"),str(CACHE/"q.bin")],check=True)
+        sys.exit(0)
+    net,aux,tok=main()
     try:
         job=subprocess.run(["node",str(HERE/"gpt2_eval.js"),str(CACHE/"q.bin")])
         probe(net,aux,tok,HERE)

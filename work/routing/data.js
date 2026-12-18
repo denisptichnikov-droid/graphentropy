@@ -29,4 +29,4 @@ function panel(label,kind) {
   }
   return {x,p,y};
 }
-module.exports={training,panel};
+module.exports={read,training,panel};

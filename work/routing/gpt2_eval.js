@@ -19,7 +19,7 @@ function score(a){
     E[k]=C.map((v,i)=>take[i]?G[i]:v);
   }
   const metrics={mae:Object.fromEntries(Object.entries(E).map(([k,v])=>[k,mean(v)])),graph:net.summary};
-  for (const [k,v] of [["random","gain"],["classic","gain"],["geometry","gain"],["knn","topo"]])
+  for (const [k,v] of [["random","gain"],["classic","gain"],["geometry","gain"],["knn","topo"],["classic","topo"],["geometry","topo"],["random","topo"]])
     metrics[v+"_vs_"+k]=paired(E[k],E[v]);
   return {x,model,metrics};
 }
