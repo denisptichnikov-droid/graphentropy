@@ -1,0 +1,19 @@
+# Transformer propagation test plan, 18 December 2026
+
+Fixed before scoring the interventions. We have checked local derivative accuracy, read the earlier cross-sectional results, and timed the Fisher factorization. This is a new prediction target. Some of these texts have featured in earlier work.
+
+## Primary experiment
+
+Stories42M, after 4 of 8 blocks. Use 128 TinyStories validation windows, rows 48 through 175 (zero based) of contexts15.npy, removing the terminal period for odd indices. Fit exclusively on these for a transfer test on 64 spaced, non-overlapping 24-token Tiny Shakespeare windows. Secondary replications use the first 64 of these TinyStories windows for Stories42M after block 2, Stories15M after block 3 and Stories110M after block 6. Keep the whole vocabulary, use float64. No parameter updates.
+
+At each midpoint x (last token, fixed prefix), take the tangent part of the unperturbed next residual increment, along the Euclidean sphere at x. Call its rescaling to length ‖x‖ the longitudinal vector v. Draw eight seeded Gaussian transverse directions of the same length orthogonal to x and to v in the pullback Fisher metric (radial constraint is Euclidean). Use final RMS plus the tied decoder as a common logit lens at every depth. Estimate the Fisher volume of the eight columns of the derivative of 2√p, projecting out the propagated longitudinal column. Primary target is log(final volume / initial volume) divided by eight. Use a central finite difference at relative size 0.0001. Check against analytic Jacobian propagation and a larger finite difference at 0.01. Follow entropy and volume across depth.
+
+Compute directional Ricci divided by d−1 and mean sectional curvature on the measured transverse subspace using the full affine decoder family in normalized coordinates. A parallel geodesic family predicts a short-step mean log gain of −K times squared length / 2. Use the Fisher norm of the tangent part of the next residual increment for length. Test that signed score against first-step and final gain. The residual stream need not follow a geodesic. Check discrete turning and test the formula separately on actual geodesics. No full downstream Jacobian in a prospective predictor.
+
+## Decision and controls
+
+Primary comparison is change in out-of-fold mean absolute error for **final** log volume per direction on Stories42M, adding directional Ricci to a fixed linear ridge baseline. Eight contiguous outer folds, one row per window, standardize within training folds, penalty 3 on standardized slopes, unpenalized intercept. Baseline includes initial transverse spectrum summaries (mean log singular value, spread, log condition), entropy, peak probability, residual norm, step size and longitudinal Fisher sensitivity. Use signed asinh transformations for curvature and its signed score. Report percentage improvement and paired 95% resampling intervals over windows at fixed predictions. Require a positive lower bound and improvement on Shakespeare to claim support. Report negative results too. Secondary tests include the measured-plane curvature, a richer baseline including one-block Jacobian gain and checks across models. Compare sign to the majority rate. No multiple-testing claims for secondary comparisons.
+
+Extra probe of the earlier proposal: shift the center by ±0.05 v at injection, measuring the even change in transverse output log volume around the unshifted center, using analytic response derivatives. Compare also to a control that knows the unshifted final response spectrum. This is a separate sensitivity test. It does not impose parallel transport on the actual transformer.
+
+The unit is the text window, never a single direction. Test generalization across these windows and one changed domain, not across independently trained networks or unseen architectures. No claims about training dynamics, answer quality or adversarial robustness from this test.
