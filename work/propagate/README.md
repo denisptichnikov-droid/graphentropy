@@ -11,11 +11,31 @@ python -B work/propagate/geodesic.py --output work/propagate/geodesic.json
 python -B work/propagate/geometry.py
 python -B work/propagate/propagation.py
 python -B work/propagate/analyze.py
+python -B work/propagate/split_gain.py
+python -B work/propagate/diagnostics.py
+python -B work/propagate/holdout.py features targets score
+python -B work/propagate/mass_control.py
+python -B work/propagate/verify.py
 ```
 
 The two computationally expensive commands accept one or more tags (mid42, sh42, early42, mid15, mid110). The comparison script needs all five groups. Set PROBE_THREADS to limit the number of linear algebra threads. Model weights stay outside version control.
 
-The geodesic control and the block derivative tests passed locally. The initial local session disconnected during the larger calculation. The three scripts for full data collection and analysis are provided for reproduction. A plan or a passed derivative check by itself is not evidence that Ricci predicts amplification.
+[The completed experiment](../../docs/Transformer.md) covers five settings. The files geo, response, depth, pred and split use a common window id within each setting. The codes mid42, early42, mid15 and mid110 refer to TinyStories. The code sh42 refers to transfer to Shakespeare from mid42. These rows overlap across checkpoints and depths.
+
+## Reproduce the larger models’ analyses without weights
+
+Run from the root with NumPy and SciPy installed. To rebuild the figure also install Matplotlib. The first command is read-only. The others regenerate the summaries, predictions and figure from the published tables.
+
+```sh
+python -B work/propagate/verify.py
+python -B work/propagate/analyze.py
+python -B work/propagate/diagnostics.py
+python -B work/propagate/holdout.py score
+python -B work/propagate/mass_control.py --score-only
+python -B work/propagate/figure.py
+```
+
+The [original plan](design.md) defines the primary comparison. The diagnostics and split scripts decompose observed responses. The [follow-up](holdout_plan.md) uses 80 additional stories to evaluate clean-pass estimates. Its input features use the clean output distribution, with no perturbed forward passes at prediction time. The mass-control script is a post hoc comparison.
 
 ## Supplementary experiment on Stories260K
 
