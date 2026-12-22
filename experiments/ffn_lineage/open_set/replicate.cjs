@@ -63,13 +63,70 @@ function analyze(first,second,ref){
  }
  return {initial:checkExperiment(first,ref.bundle,96),transfer:checkExperiment(second,ref.bundle,120)}
 }
+function uniqueTAE(rows){
+ const m=new Map();
+ for(const x of rows){
+   const f=x.slice(0,5).join(',');
+   if(!m.has(f))m.set(f,[]);
+   m.get(f).push(x[5])
+ }
+ const filtered=[...m].filter(([k,a])=>new Set(a).size===1).map(([k,a])=>[...k.split(',').map(Number),a[0]]);
+ if(filtered.length!==102)throw Error('unexpected number of unique TAE examples');
+ return filtered
+}
+function overlaps(tae){
+ const {rng}=require('./model.cjs');
+ function count(data,seed){
+   const r=rng(89323+seed),train=[],test=[];
+   for(let c=0;c<3;c++){
+     const a=data.filter(x=>x[5]===c);
+     for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+     const k=Math.round(.8*a.length);
+     train.push(...a.slice(0,k));test.push(...a.slice(k))
+   }
+   const seen=new Set(train.map(x=>x.join(',')));
+   return [test.length,test.filter(x=>seen.has(x.join(','))).length]
+ }
+ const donors=[128,129,130,131,140,141,142,143],seeds=[];
+ for(let key=120;key<144;key++){
+   const root=8200000+key*80,p=Math.floor(key/4)%6;
+   if(donors.includes(key))seeds.push(...arr(17,()=>root+62));
+   else for(let h=0;h<12;h++){
+     const b=(p+1+Math.floor(p/3))%3===2?0:2;
+     seeds.push(b?30000000+key*100+b*16+h:root+17+h,30000000+key*100+(b+1)*16+h)
+   }
+ }
+ const pairs=seeds.map(x=>count(tae,x));
+ return {n:seeds.length,observations:pairs.reduce((s,x)=>s+x[0],0),repeated:pairs.reduce((s,x)=>s+x[1],0),splitsWithRepeat:pairs.filter(x=>x[1]).length,
+    rows:tae.length,unique:new Set(tae.map(x=>x.join(','))).size,features:new Set(tae.map(x=>x.slice(0,5).join(','))).size,retained:uniqueTAE(tae).length}
+}
+function stress(regular,filtered,cut){
+ const cases=regular.filter(q=>q.key>=120&&q.parent==='tae');
+ if(cases.length!==8||filtered.length!==8)throw Error('wrong control size');
+ for(let i=0;i<8;i++){
+   let x=cases[i],y=filtered[i];
+   if(x.key!==y.key||y.parent!=='tae'||JSON.stringify(x.labels)!==JSON.stringify(y.labels)||JSON.stringify(x.gallery)!==JSON.stringify(y.gallery))throw Error('unpaired controls');
+ }
+ const methods=['fused','volume_four','proj_four','graph_plus','proj_plus','tail_plus','raw_plus'];
+ function pack(a){
+    auditRows(a,methods);
+    const donors=a.flatMap(g=>g.stats.slice(0,17)),sessions=a.flatMap(g=>g.rows);
+    return {results:Object.fromEntries(methods.map(k=>[k,measurements(a,k,cut[k])])),
+      meanDonorAccuracy:meanV(donors.map(p=>p.ok/p.n)),failed:a.reduce((n,g)=>n+g.counts,0),
+      incomplete:sessions.filter(q=>q.layers!==8).length}
+ }
+ return {original:pack(cases),filtered:pack(filtered)}
+}
+
 async function run(){
  const opts=process.argv.slice(2),group=opts.find(o=>o.startsWith('--group=')),local=opts.find(o=>o.startsWith('--data='));
  const first=read('quartets'),ref=read('summary');
  if(!opts.length||opts.includes('--verify')){
    const stats=analyze(first,read('transfer'),ref);
+   const cleaned=stress(read('transfer'),read('filtered'),stats.transfer.cut);
+   if(JSON.stringify(cleaned)!==JSON.stringify(read('stress')))throw Error('duplicate control mismatch');
    if(JSON.stringify(stats)!==JSON.stringify(read('replication')))throw Error('replication summary mismatch');
-   return {ok:true,initial:stats.initial.primary,transfer:stats.transfer.primary,vsMatched:stats.transfer.vsMatched}
+   return {ok:true,cleaned,initial:stats.initial.primary,transfer:stats.transfer.primary,vsMatched:stats.transfer.vsMatched}
  }
  const data={};
  for(let [k,u] of Object.entries({iris:'iris/iris.data',wine:'wine/wine.data',seeds:'00236/seeds_dataset.txt',tae:'tae/tae.data'})){
@@ -92,6 +149,12 @@ async function run(){
    if(later)for(let k of ['parent','child','other'])if(v[k]==='seeds')v[k]='tae';
    return bundleScores(v,false,true)
  }
+ if(opts.includes('--overlaps'))return overlaps(data.tae);
+ if(opts.includes('--filtered')){
+   data.tae=uniqueTAE(data.tae);
+   const gs=[128,129,130,131,140,141,142,143].map(one);
+   return {groups:gs,stats:stress(read('transfer'),gs,read('replication').transfer.cut)}
+ }
  if(group){
    let g=one(Number(group.split('=')[1])),refGroup=read('transfer').find(x=>x.key===g.key);
    return {g,diff:rowsDiff(g,refGroup)}
@@ -102,5 +165,5 @@ async function run(){
  }
  throw Error('Use --verify, --group=120 or --all')
 }
-module.exports={analyze,checkExperiment};
+module.exports={analyze,checkExperiment,stress,overlaps,uniqueTAE};
 if(require.main===module)run().then(result=>console.log(JSON.stringify(result))).catch(e=>{console.error(e);process.exitCode=1});
