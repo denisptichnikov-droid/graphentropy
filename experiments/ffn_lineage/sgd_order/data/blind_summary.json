@@ -1,0 +1,1 @@
+{"n":64,"correct":64,"falseYes":0,"falseNo":0,"rejected":64,"types":{"present":{"unique":64},"missing":{"reject":64}},"closest":22,"greedy":64,"okBox":64,"meanCost":645.65625,"maxCost":778,"branches":14,"firsts":12,"strata":[4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4],"col":[2,2],"pass":true}
