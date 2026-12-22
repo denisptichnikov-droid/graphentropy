@@ -322,4 +322,5 @@ async function main(){
  }
  throw Error('Use --verify, --check, --single, --multiple, --composition, --group=N or --group=N --quartet')
 }
-main().then(result=>console.log(JSON.stringify(result))).catch(e=>{console.error(e);process.exitCode=1});
+module.exports={thresholds,measurements,extraMetrics,strata,uncertainty,auditRows,table,rowsDiff};
+if(require.main===module)main().then(result=>console.log(JSON.stringify(result))).catch(e=>{console.error(e);process.exitCode=1});

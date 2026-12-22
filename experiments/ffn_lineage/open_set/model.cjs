@@ -562,7 +562,7 @@ function pairDot(V){
  for(let b=0;b<4;b++)for(let c=0;c<b;c++)z+=dot(V[b],V[c]);
  return z/6
 }
-function bundleScores(v,round=false){
+function bundleScores(v,round=false,matched=false){
  const {G,meta}=observe(v,round),names=['graph','proj','tail','volume','raw'],rows=[];
  const {labels,gallery,spare}=v;
  for(let h=0;h<labels.length;h++){
@@ -597,6 +597,9 @@ function bundleScores(v,round=false){
      let avg=gal.map(i=>-meanV(valid.map(r=>r[i].base))),polar=gal.map(i=>-meanV(valid.map(r=>r[i].polar)));
      add('cross',avg);add('polar',polar);
      let winner=out.volume_four[0],pos=gal.indexOf(winner);
+     if(matched)for(let name of names){
+       const [p,val]=out[name+'_four'];out[name+'_plus']=[p,val+4*polar[gal.indexOf(p)]]
+     }
      out.atWinner=[winner,polar[pos]];
      out.fused=[winner,out.volume_four[1]+4*polar[pos]];
      for(let [i,s] of Object.values(out))if(!Number.isFinite(s)||!gal.includes(i))throw Error('score');

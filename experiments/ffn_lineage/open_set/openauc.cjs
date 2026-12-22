@@ -42,5 +42,6 @@ function report(groups,focus){
     }))]
   }))
 }
-console.log(JSON.stringify({split:report(single.slice(24,48),'volume_rank'),
+module.exports={report};
+if(require.main===module)console.log(JSON.stringify({split:report(single.slice(24,48),'volume_rank'),
   fixed:report(single.slice(48,72),'volume_rank'),quartet:report(multi.slice(12),'volume_four')}));
